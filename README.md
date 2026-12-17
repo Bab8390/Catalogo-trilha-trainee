@@ -1,6 +1,6 @@
-# Chave — catálogo interativo de jogos 
+# Chave — catálogo interativo de jogos - KeyMaster
 
-Catálogo de chaves de jogos digitais, foi inspirado no estilo de marketplaces, meu principal exemplo foi a plataforma Eneba. Ao abrir a página, o React busca os jogos na API local e mostra um grid com busca, filtros e ordenação.
+O KeyMaster é um catálogo de chaves de jogos digitais, foi inspirado no estilo de marketplaces, sendo o principal exemplo a plataforma Eneba. O Simon KeyMaster é o mascote. Ao abrir a página, o React busca os jogos na API local e mostra um grid com busca, filtros e ordenação.
 
 ## Como rodar
 ```bash
