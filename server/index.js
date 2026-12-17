@@ -6,7 +6,6 @@ const games = JSON.parse(readFileSync(new URL('./games.json', import.meta.url), 
 const app = express()
 app.use(cors())
 
-// GET /api/games?search=&platform=&genre=&sort=price-asc|price-desc|discount|title
 app.get('/api/games', (req, res) => {
   const { search = '', platform = '', genre = '', sort = 'discount' } = req.query
   const term = String(search).trim().toLowerCase()
@@ -26,9 +25,15 @@ app.get('/api/games', (req, res) => {
     discount: (a, b) => discount(b) - discount(a),
   }
   list = [...list].sort(sorters[sort] || sorters.discount)
-
-  // atraso pequeno para você ver o estado de carregamento durante o desenvolvimento
+  
   setTimeout(() => res.json(list), 400)
+})
+
+// GET /api/games/:id -> um jogo sendo usado na página de resumo
+app.get('/api/games/:id', (req, res) => {
+  const game = games.find((g) => g.id === Number(req.params.id))
+  if (!game) return res.status(404).json({ error: 'Jogo não encontrado' })
+  setTimeout(() => res.json(game), 200)
 })
 
 // GET /api/filters -> opções para os filtros

@@ -19,7 +19,9 @@ export default function GameCard({ game, inCart, onAdd, index = 0 }) {
         <span className="platform">{game.platform}</span>
       </div>
       <div className="info">
-        <h2 className="name">{game.title}</h2>
+        <h2 className="name">
+          <a className="card-link" href={`#/jogo/${game.id}`}>{game.title}</a>
+        </h2>
         <p className="meta">
           {game.genre} · {game.region}
         </p>

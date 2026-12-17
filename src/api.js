@@ -1,7 +1,11 @@
-// Camada de acesso à API. Os componentes nunca chamam fetch direto.
+// Camada de acesso à API
 async function request(path, signal) {
   const res = await fetch(path, { signal })
-  if (!res.ok) throw new Error(`Falha ao carregar (${res.status})`)
+  if (!res.ok) {
+    const err = new Error(`Falha ao carregar (${res.status})`)
+    err.status = res.status
+    throw err
+  }
   return res.json()
 }
 
@@ -14,6 +18,5 @@ export function fetchGames({ search, platform, genre, sort }, signal) {
   return request(`/api/games?${params}`, signal)
 }
 
-export function fetchFilters(signal) {
-  return request('/api/filters', signal)
-}
+export const fetchGame = (id, signal) => request(`/api/games/${id}`, signal)
+export const fetchFilters = (signal) => request('/api/filters', signal)

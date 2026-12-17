@@ -12,6 +12,7 @@ function CartIcon() {
 }
 
 export default function Header({ route, search, onSearch, cartCount, total }) {
+  const label = cartCount === 0 ? 'Carrinho vazio' : `Carrinho: ${cartCount} ${cartCount === 1 ? 'item' : 'itens'}, ${formatPrice(total)}`
   return (
     <header className="header">
       <Logo />
@@ -27,13 +28,14 @@ export default function Header({ route, search, onSearch, cartCount, total }) {
         value={search}
         onChange={(e) => onSearch(e.target.value)}
       />
-      <div className="cart" aria-live="polite" title="Carrinho">
-        <span className="cart-icon">
+      <a href="#/carrinho" className={route === 'carrinho' ? 'cart on' : 'cart'} aria-label={label}>
+        {/* a key nova a cada mudança de quantidade reinicia a animação "bump" */}
+        <span key={cartCount} className={cartCount > 0 ? 'cart-icon bump' : 'cart-icon'}>
           <CartIcon />
           {cartCount > 0 && <span className="cart-badge">{cartCount}</span>}
         </span>
-        <span className="cart-total">{cartCount > 0 ? formatPrice(total) : 'Carrinho vazio'}</span>
-      </div>
+        <span className="cart-total">{cartCount > 0 ? formatPrice(total) : 'Carrinho'}</span>
+      </a>
     </header>
   )
 }
