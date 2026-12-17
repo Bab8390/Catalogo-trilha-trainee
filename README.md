@@ -1,6 +1,6 @@
 # KeyMaster — catálogo interativo de jogos
 
-O KeyMaster é um catálogo de chaves de jogos digitais, inspirado em marketplaces como a Eneba. O Simon Keymaster é o mascote. O front-end (React + Vite) consome a **API Simon Games** (Node + Express, dataset da Steam com 17.304 jogos) e mostra um grid com busca, filtros, ordenação e paginação.
+O KeyMaster é um catálogo de chaves de jogos digitais, inspirado em marketplaces como a Eneba. O Simon Keymaster é o mascote. O front-end (React + Vite) consome a API e mostra um grid com busca, filtros, ordenação e paginação.
 
 ## Como rodar
 
