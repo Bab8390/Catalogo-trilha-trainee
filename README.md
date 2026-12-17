@@ -1,6 +1,6 @@
 # Chave — catálogo interativo de jogos 
 
-    Catálogo de chaves de jogos digitais, foi inspirado no estilo de marketplaces, meu principal exemplo foi a plataforma Eneba. Ao abrir a página, o React busca os jogos na API local e mostra um grid com busca, filtros e ordenação.
+Catálogo de chaves de jogos digitais, foi inspirado no estilo de marketplaces, meu principal exemplo foi a plataforma Eneba. Ao abrir a página, o React busca os jogos na API local e mostra um grid com busca, filtros e ordenação.
 
 ## Como rodar
 ```bash
