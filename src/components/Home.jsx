@@ -1,13 +1,14 @@
 import { useGames } from '../hooks/useGames.js'
-import { discountOf } from '../format.js'
+import { discountOf, formatInt } from '../format.js'
 import GameGrid from './GameGrid.jsx'
 
-const TOP = { search: '', platform: '', genre: '', sort: 'discount' }
+const TOP_DISCOUNT = { sort: 'discount:desc', page: 1 }
+const TOP_RATED = { sort: 'metacritic_score:desc', page: 1 }
+
 const PLATFORMS = [
-  { name: 'Steam', img: '/images/steam.png', text: 'Jogos para PC' },
-  { name: 'Xbox', img: '/images/xbox.png', text: 'Xbox Series e One' },
-  { name: 'PlayStation', img: '/images/playstation.png', text: 'PS4 e PS5' },
-  { name: 'Nintendo', img: '/images/nintendo.png', text: 'Para o seu Switch' },
+  { name: 'Windows', img: '/images/windows.png', text: 'Jogos para PC' },
+  { name: 'Mac', img: '/images/mac.png', text: 'Jogos para macOS' },
+  { name: 'Linux', img: '/images/linux.png', text: 'Jogos para Linux' },
 ]
 const PERKS = [
   { icon: '⚡', title: 'Entrega rápida', text: 'Receba a chave logo após a confirmação do pagamento.' },
@@ -16,8 +17,9 @@ const PERKS = [
 ]
 
 export default function Home({ cart, onAdd, onPickPlatform }) {
-  const { games, status, retry } = useGames(TOP)
-  const ready = status === 'success' && games.length > 0
+  const deals = useGames(TOP_DISCOUNT, 8)
+  const rated = useGames(TOP_RATED, 4)
+  const ready = deals.status === 'success' && deals.games.length > 0
 
   return (
     <>
@@ -26,7 +28,7 @@ export default function Home({ cart, onAdd, onPickPlatform }) {
           <div className="hero-copy">
             <p className="eyebrow">Chaves digitais · entrega rápida</p>
             <h1>Seu próximo jogo está <em>em promoção</em>.</h1>
-            <p className="hero-sub">Steam, Xbox, PlayStation e Nintendo com descontos de verdade. Escolha, compre e jogue.</p>
+            <p className="hero-sub">Milhares de jogos da Steam para Windows, Mac e Linux, com descontos de verdade. Escolha, compre e jogue.</p>
             <div className="hero-actions">
               <a href="#/catalogo" className="btn btn-gold">Ver catálogo</a>
               <a
@@ -39,8 +41,8 @@ export default function Home({ cart, onAdd, onPickPlatform }) {
             </div>
             {ready && (
               <div className="hero-stats">
-                <div><strong>até {discountOf(games[0])}%</strong><span>de desconto</span></div>
-                <div><strong>{games.length}</strong><span>jogos no catálogo</span></div>
+                <div><strong>até {discountOf(deals.games[0])}%</strong><span>de desconto</span></div>
+                <div><strong>{formatInt(deals.total)}</strong><span>jogos no catálogo</span></div>
                 <div><strong>Pix ou cartão</strong><span>pagamento simples</span></div>
               </div>
             )}
@@ -72,7 +74,15 @@ export default function Home({ cart, onAdd, onPickPlatform }) {
             <h2 className="section-title">Maiores descontos</h2>
             <a href="#/catalogo" className="link">Ver todos →</a>
           </div>
-          <GameGrid games={games.slice(0, 8)} status={status} onRetry={retry} cart={cart} onAdd={onAdd} />
+          <GameGrid games={deals.games} status={deals.status} error={deals.error} onRetry={deals.retry} cart={cart} onAdd={onAdd} skeletons={8} />
+        </section>
+
+        <section className="section">
+          <div className="section-head">
+            <h2 className="section-title">Mais bem avaliados</h2>
+            <a href="#/catalogo" className="link">Ver todos →</a>
+          </div>
+          <GameGrid games={rated.games} status={rated.status} error={rated.error} onRetry={rated.retry} cart={cart} onAdd={onAdd} skeletons={4} />
         </section>
 
         <section className="section perks">

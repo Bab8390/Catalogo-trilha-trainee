@@ -20,7 +20,7 @@ export default function Footer() {
             <img className="mascot-sm" src="/images/simon.png" alt="Simon Keymaster, o mascote" />
             <Logo size="sm" />
           </div>
-          <p>Chaves de jogos digitais para Steam, Xbox, PlayStation e Nintendo, com entrega rápida e preço justo.</p>
+          <p>Chaves de jogos digitais da Steam, com mais de 17 mil títulos, entrega rápida e preço justo. Preços em dólar (USD).</p>
         </div>
         <div>
           <h3>Loja</h3>

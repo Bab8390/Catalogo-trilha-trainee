@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { formatPrice } from '../format.js'
+import { formatPrice, priceLabel, oldPriceOf } from '../format.js'
 
 // Chave fictícia
 const makeKey = () => {
@@ -42,8 +42,8 @@ export default function Checkout({ cart, onRemove, onClear }) {
   const [paying, setPaying] = useState(false)
   const [order, setOrder] = useState(null)
 
-  const total = cart.reduce((s, g) => s + g.price, 0)
-  const original = cart.reduce((s, g) => s + g.oldPrice, 0)
+  const total = cart.reduce((s, g) => s + (g.price || 0), 0)
+  const original = cart.reduce((s, g) => s + (oldPriceOf(g) ?? (g.price || 0)), 0)
   const set = (field) => (e) => setForm((f) => ({ ...f, [field]: e.target.value }))
   const setMasked = (field, fn) => (e) => setForm((f) => ({ ...f, [field]: fn(e.target.value) }))
   const digits = (v) => v.replace(/\D/g, '')
@@ -80,7 +80,7 @@ export default function Checkout({ cart, onRemove, onClear }) {
         <ul className="keys">
           {order.items.map((g) => (
             <li key={g.id}>
-              <span>{g.title} <small>({g.platform})</small></span>
+              <span>{g.name} <small>(Steam)</small></span>
               <code>{g.key}</code>
             </li>
           ))}
@@ -153,18 +153,22 @@ export default function Checkout({ cart, onRemove, onClear }) {
             {cart.map((g) => (
               <li key={g.id}>
                 <div>
-                  <a href={`#/jogo/${g.id}`}>{g.title}</a>
-                  <small>{g.platform}</small>
+                  <a href={`#/jogo/${g.id}`}>{g.name}</a>
+                  <small>Chave Steam</small>
                 </div>
                 <div className="order-right">
-                  <strong>{formatPrice(g.price)}</strong>
-                  <button type="button" className="remove" onClick={() => onRemove(g.id)} aria-label={`Remover ${g.title}`}>Remover</button>
+                  <strong>{priceLabel(g)}</strong>
+                  <button type="button" className="remove" onClick={() => onRemove(g.id)} aria-label={`Remover ${g.name}`}>Remover</button>
                 </div>
               </li>
             ))}
           </ul>
-          <div className="order-line"><span>Preço original</span><s>{formatPrice(original)}</s></div>
-          <div className="order-line save"><span>Você economiza</span><span>{formatPrice(original - total)}</span></div>
+          {original - total > 0.005 && (
+            <>
+              <div className="order-line"><span>Preço original</span><s>{formatPrice(original)}</s></div>
+              <div className="order-line save"><span>Você economiza</span><span>{formatPrice(original - total)}</span></div>
+            </>
+          )}
           <div className="order-line total"><span>Total</span><strong>{formatPrice(total)}</strong></div>
         </aside>
       </div>

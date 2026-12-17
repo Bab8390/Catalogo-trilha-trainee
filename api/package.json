@@ -1,0 +1,12 @@
+{
+  "name": "simon-games-api-local",
+  "version": "1.0.0",
+  "private": true,
+  "description": "API local do catálogo Simon Games (dataset da Steam), sem dependências externas",
+  "type": "module",
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "start": "node index.js",
+    "dev": "node --watch index.js"
+  }
+}

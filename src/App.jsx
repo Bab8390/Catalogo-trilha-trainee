@@ -6,6 +6,9 @@ import Catalog from './components/Catalog.jsx'
 import GameDetail from './components/GameDetail.jsx'
 import Checkout from './components/Checkout.jsx'
 
+// page é a página da listagem 
+const DEFAULT_FILTERS = { search: '', platform: '', genre: '', price: '', score: '', sort: 'recommendations:desc', page: 1 }
+
 // Rotas por hash: #/ (home), #/catalogo, #/jogo/:id e #/carrinho
 function parseRoute() {
   const hash = window.location.hash
@@ -18,7 +21,7 @@ function parseRoute() {
 
 export default function App() {
   const [route, setRoute] = useState(parseRoute)
-  const [filters, setFilters] = useState({ search: '', platform: '', genre: '', sort: 'discount' })
+  const [filters, setFilters] = useState(DEFAULT_FILTERS)
   const [cart, setCart] = useState([])
 
   useEffect(() => {
@@ -30,20 +33,21 @@ export default function App() {
     return () => window.removeEventListener('hashchange', onHash)
   }, [])
 
-  const update = (patch) => setFilters((f) => ({ ...f, ...patch }))
+  // qualquer mudança de filtro volta para a página 1 (a menos que o patch informe a página)
+  const update = (patch) => setFilters((f) => ({ ...f, page: 1, ...patch }))
   const goCatalog = () => { window.location.hash = '#/catalogo' }
   const onSearch = (search) => {
     update({ search })
     if (route.name !== 'catalogo') goCatalog()
   }
   const pickPlatform = (platform) => {
-    setFilters({ search: '', platform, genre: '', sort: 'discount' })
+    setFilters({ ...DEFAULT_FILTERS, platform })
     goCatalog()
   }
   const addToCart = (game) => setCart((c) => (c.some((g) => g.id === game.id) ? c : [...c, game]))
   const removeFromCart = (id) => setCart((c) => c.filter((g) => g.id !== id))
   const clearCart = () => setCart([])
-  const total = cart.reduce((sum, g) => sum + g.price, 0)
+  const total = cart.reduce((sum, g) => sum + (g.price || 0), 0)
 
   let page
   if (route.name === 'catalogo') page = <Catalog filters={filters} onChange={update} cart={cart} onAdd={addToCart} />
