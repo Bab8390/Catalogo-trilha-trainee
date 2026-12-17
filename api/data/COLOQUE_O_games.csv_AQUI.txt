@@ -1,1 +1,0 @@
-Copie o arquivo games.csv para esta pasta (api/data/games.csv).
