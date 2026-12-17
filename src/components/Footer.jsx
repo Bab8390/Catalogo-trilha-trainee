@@ -1,5 +1,6 @@
 import Logo from './Logo.jsx'
 
+// Contas fictícias
 const SOCIALS = [
   { name: 'Instagram', handle: '@keymaster.oficial', icon: (<><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.5" cy="6.5" r="1" fill="currentColor" /></>) },
   { name: 'YouTube', handle: '/keymasteroficial', icon: (<><rect x="2" y="5" width="20" height="14" rx="4" /><path d="M10 9l5 3-5 3z" fill="currentColor" /></>) },
@@ -15,7 +16,10 @@ export default function Footer() {
     <footer className="footer">
       <div className="footer-grid">
         <div className="footer-brand">
-          <Logo size="sm" />
+          <div className="brand-row">
+            <img className="mascot-sm" src="/images/simon.png" alt="Simon Keymaster, o mascote" />
+            <Logo size="sm" />
+          </div>
           <p>Chaves de jogos digitais para Steam, Xbox, PlayStation e Nintendo, com entrega rápida e preço justo.</p>
         </div>
         <div>

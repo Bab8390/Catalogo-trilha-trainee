@@ -1,14 +1,14 @@
 import { useState } from 'react'
 import { formatPrice } from '../format.js'
 
-// Chave fictícia, só para ilustrar a entrega.
+// Chave fictícia
 const makeKey = () => {
   const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'
   const part = () => Array.from({ length: 5 }, () => chars[Math.floor(Math.random() * chars.length)]).join('')
   return `${part()}-${part()}-${part()}`
 }
 
-// QR Code de enfeite (não é um QR real).
+// QR Code
 function FakeQR() {
   const size = 21
   let seed = 7
@@ -74,7 +74,7 @@ export default function Checkout({ cart, onRemove, onClear }) {
   if (order) {
     return (
       <section className="checkout-done">
-        <div className="done-icon" aria-hidden="true">✓</div>
+        <img className="mascot-sm" src="/images/simon.png" alt="Simon Keymaster comemorando" />
         <h1>Pagamento aprovado!</h1>
         <p>Pedido #{order.id} · {formatPrice(order.total)}. Em uma loja real, as chaves chegariam em {order.email}.</p>
         <ul className="keys">
@@ -94,6 +94,7 @@ export default function Checkout({ cart, onRemove, onClear }) {
   if (cart.length === 0) {
     return (
       <div className="state">
+        <img className="mascot-sm" src="/images/simon.png" alt="Simon Keymaster" />
         <h1 className="title">Seu carrinho está vazio</h1>
         <p>Escolha alguns jogos para continuar.</p>
         <a href="#/catalogo" className="btn btn-gold">Ver catálogo</a>

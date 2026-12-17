@@ -54,7 +54,7 @@ export default function App() {
   return (
     <div className="app">
       <Header route={route.name} search={filters.search} onSearch={onSearch} cartCount={cart.length} total={total} />
-      <main className="page">{page}</main>
+      <main className={route.name === 'home' ? '' : 'page'}>{page}</main>
       <Footer />
     </div>
   )
