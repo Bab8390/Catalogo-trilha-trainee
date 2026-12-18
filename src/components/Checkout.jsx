@@ -8,35 +8,8 @@ const makeKey = () => {
   return `${part()}-${part()}-${part()}`
 }
 
-// QR Code
-function FakeQR() {
-  const size = 21
-  let seed = 7
-  const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647
-  const cells = []
-  for (let y = 0; y < size; y++) {
-    for (let x = 0; x < size; x++) {
-      const inFinder = (x < 7 || x >= size - 7) && (y < 7 || y >= size - 7) && !(x >= size - 7 && y >= size - 7)
-      let on
-      if (inFinder) {
-        const lx = x < 7 ? x : x - (size - 7)
-        const ly = y < 7 ? y : y - (size - 7)
-        on = lx === 0 || lx === 6 || ly === 0 || ly === 6 || (lx >= 2 && lx <= 4 && ly >= 2 && ly <= 4)
-      } else {
-        on = rnd() > 0.5
-      }
-      if (on) cells.push(<rect key={`${x}-${y}`} x={x} y={y} width="1" height="1" />)
-    }
-  }
-  return (
-    <svg viewBox="0 0 21 21" className="qr" role="img" aria-label="QR Code fictício">
-      {cells}
-    </svg>
-  )
-}
-
 export default function Checkout({ cart, onRemove, onClear }) {
-  const [method, setMethod] = useState('pix')
+  const [method, setMethod] = useState('paypal')
   const [form, setForm] = useState({ name: '', email: '', number: '', expiry: '', cvv: '' })
   const [error, setError] = useState('')
   const [paying, setPaying] = useState(false)
@@ -118,17 +91,14 @@ export default function Checkout({ cart, onRemove, onClear }) {
           <fieldset>
             <legend>Forma de pagamento</legend>
             <div className="methods" role="radiogroup" aria-label="Forma de pagamento">
-              <button type="button" role="radio" aria-checked={method === 'pix'} className={method === 'pix' ? 'method on' : 'method'} onClick={() => setMethod('pix')}>Pix</button>
+              <button type="button" role="radio" aria-checked={method === 'paypal'} className={method === 'paypal' ? 'method on' : 'method'} onClick={() => setMethod('paypal')}>PayPal</button>
               <button type="button" role="radio" aria-checked={method === 'card'} className={method === 'card' ? 'method on' : 'method'} onClick={() => setMethod('card')}>Cartão</button>
             </div>
 
-            {method === 'pix' ? (
-              <div className="pix">
-                <FakeQR />
-                <div>
-                  <p>Escaneie o QR Code ou use o código abaixo (fictício).</p>
-                  <code className="pix-code">00020126KEYMASTER5204000053039865802BR</code>
-                </div>
+            {method === 'paypal' ? (
+              <div className="paypal">
+                <span className="paypal-logo" aria-hidden="true">P</span>
+                <p>Ao clicar em pagar, você seria levado ao PayPal para concluir o pagamento com a sua conta. Aqui é só uma simulação: nada é enviado e ninguém é cobrado.</p>
               </div>
             ) : (
               <>

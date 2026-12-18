@@ -43,7 +43,7 @@ export default function Home({ cart, onAdd, onPickPlatform }) {
               <div className="hero-stats">
                 <div><strong>até {discountOf(deals.games[0])}%</strong><span>de desconto</span></div>
                 <div><strong>{formatInt(deals.total)}</strong><span>jogos no catálogo</span></div>
-                <div><strong>Pix ou cartão</strong><span>pagamento simples</span></div>
+                <div><strong>PayPal ou cartão</strong><span>pagamento simples</span></div>
               </div>
             )}
           </div>

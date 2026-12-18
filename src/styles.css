@@ -224,10 +224,9 @@ legend { font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-
 .method { flex: 1; padding: 12px; border-radius: 12px; border: 2px solid #c8d5f5; background: #fff; font: inherit; font-weight: 700; cursor: pointer; transition: transform .15s, border-color .2s, background .2s; }
 .method:hover { transform: translateY(-2px); }
 .method.on { border-color: var(--violet); background: #e6eeff; color: var(--violet); }
-.pix { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
-.qr { width: 150px; height: 150px; fill: currentColor; stroke: none; padding: 8px; border: 2px solid var(--ink); border-radius: 12px; background: #fff; }
-.pix p { margin: 0 0 8px; }
-.pix-code { display: block; word-break: break-all; background: #edf2ff; padding: 10px; border-radius: 8px; font-size: 13px; }
+.paypal { display: flex; align-items: center; gap: 16px; padding: 16px; border-radius: 12px; background: #eef3ff; border: 1px solid #c8d5f5; }
+.paypal p { margin: 0; font-size: 15px; }
+.paypal-logo { flex: none; width: 48px; height: 48px; border-radius: 12px; display: grid; place-items: center; background: #0070ba; color: #fff; font: italic 800 28px 'Bricolage Grotesque', sans-serif; }
 .form-error { margin: 0; color: #c1121f; font-weight: 700; }
 .pay-btn { width: 100%; display: flex; align-items: center; justify-content: center; gap: 10px; }
 .pay-btn:disabled { opacity: .8; }
